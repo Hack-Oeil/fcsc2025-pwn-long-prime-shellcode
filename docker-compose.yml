@@ -1,0 +1,12 @@
+version: '3.9'
+services:
+  ssh.cyrhades.fr:
+    build: ./.docker/ssh
+  webssh.cyrhades.fr:
+    build: ./.docker/webssh
+    ports:
+      - ${PORT}:8888
+  long-prime-shellcode.cyrhades.fr:
+    image: anssi/fcsc2025-pwn-long-prime-shellcode:latest
+    ports:
+      - ${PORT_SSH}:4000
